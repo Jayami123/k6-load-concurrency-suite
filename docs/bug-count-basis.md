@@ -16,8 +16,6 @@ This note records the verified counts behind the README intro. It is for the mai
 
 Some rows are held private for disclosure. They are counted in the classes above and are not listed here.
 
-## What the README says now
+## Headline decision
 
-The intro line reads "6 bugs confirmed in repeat runs". None of the classes above is 6, and no repeat-run ledger in this repository was found that would support a count of confirmed bugs.
-
-The practice section lists five bug bullets and one positive control ("Stock that held up").
+The maintainer chose option 2: the practice section as written. The intro now reads "Across the four I found five bugs." The five bugs are the five bullets in the practice section; "Stock that held up" stays a positive control and is not counted as a bug. The class counts above are unchanged and remain the basis for any later headline.
