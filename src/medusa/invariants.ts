@@ -240,15 +240,23 @@ export function checkPromoCap(input: {
   return out;
 }
 
+/** Live order ids that no checkout returned. Input order and duplicates are kept. Shared by -005/-012 and -001. */
+function unreturnedLiveOrderIds(
+  liveOrderIds: readonly string[],
+  returnedOrderIds: readonly string[],
+): string[] {
+  const returned = new Set(returnedOrderIds);
+  return liveOrderIds.filter((id) => !returned.has(id));
+}
+
 /** -005 / -012. Every live order of the attempt must be one a checkout returned with 200. */
 export function checkGhostOrders(input: {
   liveOrderIds: readonly string[];
   httpOrderIds: readonly string[];
 }): string[] {
-  const returned = new Set(input.httpOrderIds);
-  return input.liveOrderIds
-    .filter((id) => !returned.has(id))
-    .map((id) => `SUSPECTED PRODUCT BUG: order ${id} exists but no checkout returned it (F-M2)`);
+  return unreturnedLiveOrderIds(input.liveOrderIds, input.httpOrderIds).map(
+    (id) => `SUSPECTED PRODUCT BUG: order ${id} exists but no checkout returned it (F-M2)`,
+  );
 }
 
 /**
@@ -260,10 +268,9 @@ export function checkOrphanOrders(input: {
   returnedOrderIds: readonly string[];
   attempt: string;
 }): string[] {
-  const returned = new Set(input.returnedOrderIds);
-  return input.liveOrderIds
-    .filter((id) => !returned.has(id))
-    .map((id) => `SUSPECTED: orphan order (F-M5): order ${id} in attempt ${input.attempt}`);
+  return unreturnedLiveOrderIds(input.liveOrderIds, input.returnedOrderIds).map(
+    (id) => `SUSPECTED: orphan order (F-M5): order ${id} in attempt ${input.attempt}`,
+  );
 }
 
 /** -008. One of two cancels takes effect, once. */
