@@ -19,8 +19,8 @@ import {
   documensoBaseUrlFromEnv,
   documensoDatabaseUrlFromEnv,
   inbucketBaseUrlFromEnv,
-  webhookHostFromEnv,
 } from "../../../src/documenso/env.ts";
+import { webhookHostFromEnv } from "../../../src/receivers/env.ts";
 import { createInbucketClient, mailboxName } from "../../../src/documenso/inbucket.ts";
 import {
   headerSecretCheck,

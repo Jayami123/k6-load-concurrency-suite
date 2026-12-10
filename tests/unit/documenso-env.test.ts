@@ -4,8 +4,8 @@ import {
   documensoBaseUrlFromEnv,
   documensoDatabaseUrlFromEnv,
   inbucketBaseUrlFromEnv,
-  webhookHostFromEnv,
 } from "../../src/documenso/env.ts";
+import { webhookHostFromEnv } from "../../src/receivers/env.ts";
 
 const PLACEHOLDER_DB = "postgres://documenso:password@127.0.0.1:5451/documenso";
 

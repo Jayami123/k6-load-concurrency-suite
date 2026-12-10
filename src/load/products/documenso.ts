@@ -5,8 +5,8 @@ import {
   documensoBaseUrlFromEnv,
   documensoDatabaseUrlFromEnv,
   inbucketBaseUrlFromEnv,
-  webhookHostFromEnv,
 } from "../../documenso/env.ts";
+import { webhookHostFromEnv } from "../../receivers/env.ts";
 import {
   endRun,
   fixturePdfPath,
