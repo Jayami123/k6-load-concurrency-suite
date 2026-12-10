@@ -123,7 +123,7 @@ Each run's case verdicts are VALID and PASS. Run 40498902575 holds the P6-OBS-ME
 
 ## 12. Done-when check (task 14 plan, section 14)
 
-1. Release `p6-phase4` exists and `docs/releases/p6-phase4.md` is on main: pending the release dispatch (F6). Not met until then.
+1. Release `p6-phase4` exists and `docs/releases/p6-phase4.md` is on main: met. The second dispatch (run 40655575365, see section 10) published tag `p6-phase4` at `d888a3a`.
 2. Each run ID cited in the README is a VALID run with its own verdict and label: the gate runs in 4a and 4b were read in this session. Perf, soak and pages runs were checked for event, branch and conclusion; their artefacts were read in the earlier closeout. Partly met: the artefacts of the earlier perf and soak runs were not re-read in this session.
 3. Each rule has a status in section 9: met.
 4. Each open bug has a draft under `docs/upstream/` or a URL: not met for P6-OBS-CAL-005, P6-OBS-DOC-007 and P6-OBS-MED-002. Drafts exist only for the Cal link-usage bug and the Documenso duplicate seal. Gap: no draft for the three open product bugs; the owner decides whether to file them.
