@@ -639,3 +639,58 @@ describe("two-instance invariants", () => {
     assert.ok(!out.findings.some((line) => /oversold/.test(line)));
   });
 });
+
+describe("unreturned live orders (shared by the ghost and orphan checks)", () => {
+  it("keeps the input order of unreturned live orders, for ghost and orphan", () => {
+    assert.deepEqual(checkGhostOrders({ liveOrderIds: ["c", "a", "b"], httpOrderIds: [] }), [
+      "SUSPECTED PRODUCT BUG: order c exists but no checkout returned it (F-M2)",
+      "SUSPECTED PRODUCT BUG: order a exists but no checkout returned it (F-M2)",
+      "SUSPECTED PRODUCT BUG: order b exists but no checkout returned it (F-M2)",
+    ]);
+    assert.deepEqual(
+      checkOrphanOrders({ liveOrderIds: ["c", "a", "b"], returnedOrderIds: [], attempt: "t2" }),
+      [
+        "SUSPECTED: orphan order (F-M5): order c in attempt t2",
+        "SUSPECTED: orphan order (F-M5): order a in attempt t2",
+        "SUSPECTED: orphan order (F-M5): order b in attempt t2",
+      ],
+    );
+  });
+
+  it("a duplicate live id that was returned gives no line; the other unreturned id gives one line", () => {
+    assert.deepEqual(checkGhostOrders({ liveOrderIds: ["a", "a", "b"], httpOrderIds: ["a"] }), [
+      "SUSPECTED PRODUCT BUG: order b exists but no checkout returned it (F-M2)",
+    ]);
+    assert.deepEqual(
+      checkOrphanOrders({ liveOrderIds: ["a", "a", "b"], returnedOrderIds: ["a"], attempt: "t1" }),
+      ["SUSPECTED: orphan order (F-M5): order b in attempt t1"],
+    );
+  });
+
+  it("a duplicate live id that was not returned gives one line per occurrence, for ghost and orphan", () => {
+    assert.deepEqual(checkGhostOrders({ liveOrderIds: ["b", "b"], httpOrderIds: [] }), [
+      "SUSPECTED PRODUCT BUG: order b exists but no checkout returned it (F-M2)",
+      "SUSPECTED PRODUCT BUG: order b exists but no checkout returned it (F-M2)",
+    ]);
+    assert.deepEqual(
+      checkOrphanOrders({ liveOrderIds: ["b", "b"], returnedOrderIds: [], attempt: "t3" }),
+      [
+        "SUSPECTED: orphan order (F-M5): order b in attempt t3",
+        "SUSPECTED: orphan order (F-M5): order b in attempt t3",
+      ],
+    );
+  });
+
+  it("empty live input gives [], for ghost and orphan", () => {
+    assert.deepEqual(checkGhostOrders({ liveOrderIds: [], httpOrderIds: [] }), []);
+    assert.deepEqual(checkGhostOrders({ liveOrderIds: [], httpOrderIds: ["x"] }), []);
+    assert.deepEqual(
+      checkOrphanOrders({ liveOrderIds: [], returnedOrderIds: [], attempt: "t1" }),
+      [],
+    );
+    assert.deepEqual(
+      checkOrphanOrders({ liveOrderIds: [], returnedOrderIds: ["x"], attempt: "t1" }),
+      [],
+    );
+  });
+});
