@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Clone the product forks qa-portfolio-harness needs into PRODUCTS_ROOT.
 # Usage: bash scripts/bootstrap.sh [medusa|cal|documenso|twenty ...]   (default: medusa)
-# Idempotent: an existing checkout is never reset, pulled or overwritten.
+# Idempotent: an existing checkout is never reset, pulled or overwritten. An existing checkout at another ref fails.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -78,7 +78,8 @@ clone_pinned() {
     local head
     head="$(git -C "$dest" rev-parse HEAD 2>/dev/null || echo unknown)"
     if [[ "$ref" =~ ^[0-9a-f]{40}$ ]] && [ "$head" != "$ref" ]; then
-      log "WARN $dest is at $head, pinned ref is $ref. Left as is."
+      log "ERROR $dest is at $head, pinned ref is $ref. Fix: check the product fork out at $ref yourself, or remove the folder so bootstrap can clone it."
+      exit 1
     else
       log "$dest already cloned ($head). Left as is."
     fi
