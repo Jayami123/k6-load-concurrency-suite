@@ -12,7 +12,7 @@ import {
   hmacSignatureCheck,
   startWebhookReceiver,
 } from "../../../src/receivers/webhook-receiver.ts";
-import { webhookHostFromEnv } from "../../../src/documenso/env.ts";
+import { webhookHostFromEnv } from "../../../src/receivers/env.ts";
 import { closePool, createReadOnlyPool } from "../../../src/oracles/pg.ts";
 import {
   calBaseUrlFromEnv,

@@ -4,8 +4,8 @@ import {
   documensoBaseUrlFromEnv,
   documensoDatabaseUrlFromEnv,
   inbucketBaseUrlFromEnv,
-  webhookHostFromEnv,
 } from "../../../src/documenso/env.ts";
+import { webhookHostFromEnv } from "../../../src/receivers/env.ts";
 import { runCompletionCase } from "../../../src/documenso/run-case.ts";
 import { closePool, createReadOnlyPool } from "../../../src/oracles/pg.ts";
 import { raceTrialsFromEnv } from "../../../src/races/env.ts";
